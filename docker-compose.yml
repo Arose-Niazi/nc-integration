@@ -1,0 +1,15 @@
+name: nc-integration
+
+services:
+  web:
+    build: .
+    container_name: nc-integration-web
+    restart: unless-stopped
+    networks:
+      - proxy
+    expose:
+      - "80"
+
+networks:
+  proxy:
+    external: true
